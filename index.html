@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fagar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo" aria-label="Fagar - ir al inicio">
+      <img src="img/logofagar.png" alt="Fagar">
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="contactanos.html">Contáctanos</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero carrusel" aria-roledescription="carrusel" aria-label="Destacados">
+      <div class="carrusel__visor">
+        <div class="carrusel__pista">
+
+          <div class="carrusel__slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+            <img class="carrusel__foto" src="img/latasbig.png" alt="Nuevas latas de refresco Fagar">
+            <div class="carrusel__contenido">
+              <h2>Bienvenidas</h2>
+              <h3>a la familia a las recién llegadas.</h3>
+              <a href="productos.html" class="boton">Ver productos</a>
+            </div>
+          </div>
+
+          <div class="carrusel__slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+            <img class="carrusel__foto" src="img/fachada.jpg" alt="Fachada de la fábrica de Fagar">
+            <div class="carrusel__contenido">
+              <h2>100% hecho en casa</h2>
+              <a href="nosotros.html" class="boton">Conocenos</a>
+            </div>
+          </div>
+
+          <div class="carrusel__slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+            <img class="carrusel__foto" src="img/muestra.JPG" alt="Joven tomando agua sin gas en presentación de 500 ml">
+            <div class="carrusel__contenido">
+              <h2>En cualquier presentación,</h2>
+              <h3>siempre con vos.</h3>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="carrusel__puntos">
+          <button type="button" class="carrusel__punto" aria-label="Ir a la foto 1"></button>
+          <button type="button" class="carrusel__punto" aria-label="Ir a la foto 2"></button>
+          <button type="button" class="carrusel__punto" aria-label="Ir a la foto 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="productos">
+
+      <div class="galeria" aria-roledescription="carrusel" aria-label="Galería de productos">
+        <button class="galeria__flecha galeria__flecha--prev" type="button" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
+        </button>
+
+        <div class="galeria__visor">
+          <figure class="galeria__slide is-active">
+            <img src="img/index3.png" alt="Agua sin Gas">
+          </figure>
+          <figure class="galeria__slide">
+            <img src="img/index2.png" alt="Lata de refresco sabor Naranja">
+          </figure>
+          <figure class="galeria__slide">
+            <img src="img/index1.png" alt="Pomelo en presentación de 500ml">
+          </figure>
+          <figure class="galeria__slide">
+            <img src="img/index4.png" alt="Manzanita Zero">
+          </figure>
+        </div>
+
+        <button class="galeria__flecha galeria__flecha--next" type="button" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>
+        </button>
+      </div>
+
+      <div class="bloque">
+        <h2>Conocé nuestros productos</h2>
+        <div class="productos__texto">
+          <div class="productos__contenido">
+            <p>
+              Desde nuestras aguas minerales hasta nuestros refrescos, contamos con una variedad de productos pensados para acompañarte en cada momento. Conocé nuestras opciones y encontrá tus sabores favoritos.
+            </p>
+          </div>
+          <a href="productos.html" class="boton">Ver productos</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__contenido">
+      <div class="footer__logo">
+        <img src="img/logofagar2.png" alt="Logo de Fagar">
+      </div>
+      <ul class="footer__datos">
+        <li>
+          <svg class="footer__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>San Juan, Colonia, Uruguay</span>
+        </li>
+        <li>
+          <svg class="footer__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+59845204075">4520 4075</a>
+        </li>
+        <li>
+          <svg class="footer__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:areacomercial@fagar.com.uy">areacomercial@fagar.com.uy</a>
+        </li>
+        <li class="footer__instagram">
+          <svg class="footer__icono" viewBox="0 0 24 24" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@fagar.uy</span>
+        </li>
+      </ul>
+      <p class="footer__copy">Proyecto académico de UDE, sin fines comerciales. No es el sitio oficial de Fagar.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var visor = document.querySelector('.galeria__visor');
+      var slides = document.querySelectorAll('.galeria__slide');
+      var prev = document.querySelector('.galeria__flecha--prev');
+      var next = document.querySelector('.galeria__flecha--next');
+      var actual = 0;
+
+      for (var n = 0; n < slides.length; n++) {
+        slides[n].style.setProperty('--i', n);
+      }
+
+      function mostrar(i) {
+        actual = (i + slides.length) % slides.length;
+        visor.style.setProperty('--actual', actual);
+      }
+
+      prev.addEventListener('click', function () { mostrar(actual - 1); });
+      next.addEventListener('click', function () { mostrar(actual + 1); });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var carrusel = document.querySelector('.carrusel');
+      if (!carrusel) return;
+
+      var pista = carrusel.querySelector('.carrusel__pista');
+      var slides = carrusel.querySelectorAll('.carrusel__slide');
+      var puntos = carrusel.querySelectorAll('.carrusel__punto');
+      var INTERVALO = 5000;
+      var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var actual = 0;
+      var timer = null;
+
+      function ir(i) {
+        actual = (i + slides.length) % slides.length;
+        pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
+        for (var n = 0; n < slides.length; n++) {
+          slides[n].toggleAttribute('inert', n !== actual);
+          puntos[n].setAttribute('aria-current', n === actual ? 'true' : 'false');
+        }
+      }
+
+      function detener() { clearInterval(timer); }
+
+      function iniciar() {
+        if (sinMovimiento) return;
+        detener();
+        timer = setInterval(function () { ir(actual + 1); }, INTERVALO);
+      }
+
+      for (var p = 0; p < puntos.length; p++) {
+        (function (i) {
+          puntos[i].addEventListener('click', function () { ir(i); iniciar(); });
+        })(p);
+      }
+
+      carrusel.addEventListener('mouseenter', detener);
+      carrusel.addEventListener('mouseleave', iniciar);
+      carrusel.addEventListener('focusin', detener);
+      carrusel.addEventListener('focusout', iniciar);
+
+      ir(0);
+      iniciar();
+    })();
+  </script>
+</body>
+</html>

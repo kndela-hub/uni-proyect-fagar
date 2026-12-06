@@ -1,0 +1,1085 @@
+/* ==========================================================
+   FAGAR - Hoja de estilos
+   ========================================================== */
+
+/* Tipografía de títulos: FG Futurist
+   El archivo está en fonts/FG_Futurist.woff2.
+   Si no carga, se usa una tipografía de respaldo. */
+@font-face {
+  font-family: "FG Futurist";
+  src: local("FG Futurist"),
+       url("fonts/FG_Futurist.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  --rojo: #F1040E;
+  --azul: #4A73D9;
+  --negro: #252525;
+  --crema: #F2ECDE;
+  --celeste: #BCD6F7;
+
+  --fuente-titulos: "FG Futurist", "Trebuchet MS", sans-serif;
+  --fuente-texto: "Nunito Sans", system-ui, sans-serif;
+
+  --radio-s: 12px;
+  --radio-m: 24px;
+  --radio-l: 36px;
+  --sombra: 0 8px 24px rgba(37, 37, 37, 0.12);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--negro);
+  background: var(--crema);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: normal;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--rojo); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--azul); }
+
+p { margin: 0 0 1em; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Encabezado ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  background: #fff;
+  border-radius: 0 0 var(--radio-m) var(--radio-m);
+  box-shadow: var(--sombra);
+  position: relative;
+  z-index: 10;
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--negro);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  background: var(--rojo);
+  color: #fff;
+}
+
+/* ---------- Imagen principal ---------- */
+.hero {
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem) 0;
+}
+
+.hero img,
+.hero__placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radio-l);
+}
+
+.hero__placeholder {
+  background: rgba(37, 37, 37, 0.08);
+  border: 2px dashed rgba(37, 37, 37, 0.25);
+}
+
+/* ---------- Galería + texto ---------- */
+.productos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.galeria {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.galeria__visor {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radio-m);
+  overflow: hidden;
+  background: transparent;
+}
+
+.galeria__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transform: translateX(calc((var(--i, 0) - var(--actual, 0)) * 100%));
+  transition: transform 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria__slide {
+    transition: none;
+  }
+}
+
+/* La foto siempre se ve completa y centrada, sin recortarse,
+   con cualquier tamaño de pantalla o nivel de zoom del navegador */
+.galeria__slide {
+  padding: 1rem;
+}
+
+.galeria__visor .galeria__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  color: rgba(37, 37, 37, 0.5);
+  background: rgba(37, 37, 37, 0.06);
+}
+
+.galeria__flecha {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-s);
+  background: var(--azul);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.galeria__flecha svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.galeria__flecha:hover {
+  background: var(--rojo);
+  transform: scale(1.06);
+}
+
+/* Texto de productos */
+.productos__texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: #fff;
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+}
+
+.productos__contenido {
+  max-width: 60ch;
+}
+
+/* ---------- Botón ---------- */
+.boton {
+  align-self: center;
+  display: inline-block;
+  padding: 0.85rem 2.5rem;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: #fff;
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background: var(--azul);
+  transform: translateY(-2px);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+  background: var(--negro);
+  color: var(--crema);
+  text-align: center;
+  border-radius: var(--radio-m) var(--radio-m) 0 0;
+}
+
+.footer p {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav ul {
+    justify-content: center;
+  }
+
+  .productos {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img,
+  .hero__placeholder {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
+/* ==========================================================
+   PÁGINAS INTERNAS: nosotros, productos, ventas, contáctanos
+   (pegar desde acá hasta el final)
+   ========================================================== */
+
+/* Página actual marcada en el menú */
+.nav a[aria-current="page"] {
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Contenedor general de contenido */
+.seccion {
+  display: block;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.hero + .seccion {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Dos columnas */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.grid-2 + .grid-2 {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Tarjeta blanca para textos y formularios */
+.tarjeta {
+  background: #fff;
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Espacio para fotos (se ve sobre el fondo negro) */
+.foto {
+  min-height: 280px;
+  border-radius: var(--radio-l);
+  overflow: hidden;
+  background: rgba(242, 236, 222, 0.12);
+  border: 2px dashed rgba(242, 236, 222, 0.35);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cuando la foto ya está puesta, se quita el recuadro punteado */
+.foto:has(img) {
+  border: 0;
+  background: none;
+}
+
+/* ---------- Productos ---------- */
+.producto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.producto + .producto {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.producto .foto {
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+
+/* ---------- Formularios ---------- */
+.tarjeta--formulario {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.campos-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo label,
+.opciones legend {
+  font-weight: 700;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--negro);
+  padding: 0.75rem 1rem;
+  background: var(--crema);
+  border: 2px solid transparent;
+  border-radius: var(--radio-s);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--azul);
+}
+
+/* Opciones tipo botón (Ventas / Distribución, Atención al cliente / Otro) */
+.opciones {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.opciones legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+}
+
+.opciones__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.opciones__ayuda {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+.opcion {
+  position: relative;
+}
+
+.opcion input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.opcion label {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--azul);
+  border-radius: 999px;
+  color: var(--azul);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.opcion input:checked + label {
+  background: var(--azul);
+  color: #fff;
+}
+
+.opcion input:focus-visible + label {
+  outline: 3px solid var(--rojo);
+  outline-offset: 3px;
+}
+
+/* El botón de enviar es un <button>, así que se le sacan los estilos por defecto */
+button.boton {
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- Mapa ---------- */
+.mapa {
+  min-height: 420px;
+  border-radius: var(--radio-l);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+}
+
+.mapa__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  background: rgba(242, 236, 222, 0.12);
+  border: 2px dashed rgba(242, 236, 222, 0.35);
+  border-radius: var(--radio-l);
+}
+
+/* ---------- Responsive páginas internas ---------- */
+@media (max-width: 800px) {
+  .grid-2,
+  .producto,
+  .campos-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .foto {
+    min-height: 220px;
+  }
+
+  .mapa,
+  .mapa iframe,
+  .mapa__placeholder {
+    min-height: 320px;
+  }
+}
+
+
+/* ==========================================================
+   AJUSTES: tamaños más compactos, contenido centrado y footer
+   (pegar al final de la hoja de estilos)
+   ========================================================== */
+
+body {
+  font-size: 1rem;
+}
+
+/* Todo el contenido queda centrado con un ancho máximo */
+main {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+h3 { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+
+/* Imagen principal más baja */
+.hero {
+  padding-top: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.hero img,
+.hero__placeholder {
+  aspect-ratio: 16 / 5;
+  min-height: 180px;
+  border-radius: var(--radio-m);
+}
+
+/* Espacios y tarjetas más compactos */
+.seccion {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+}
+
+.hero + .seccion {
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.productos {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.grid-2,
+.producto {
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.grid-2 + .grid-2,
+.producto + .producto {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.productos__texto,
+.tarjeta {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radio-m);
+}
+
+.foto {
+  min-height: 220px;
+  border-radius: var(--radio-m);
+}
+
+.producto .foto {
+  aspect-ratio: 4 / 3;
+}
+
+.tarjeta--formulario {
+  max-width: 720px;
+}
+
+.boton {
+  padding: 0.7rem 2rem;
+  font-size: 1rem;
+}
+
+.mapa,
+.mapa iframe,
+.mapa__placeholder {
+  min-height: 360px;
+}
+
+.mapa,
+.mapa__placeholder {
+  border-radius: var(--radio-m);
+}
+
+@media (max-width: 800px) {
+  .mapa,
+  .mapa iframe,
+  .mapa__placeholder {
+    min-height: 300px;
+  }
+}
+
+/* ---------- Footer con datos de contacto ---------- */
+.footer {
+  background: var(--negro);
+  color: #F2EBDD;
+}
+
+.footer__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer__icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer__contenido {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer__datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.footer__datos a {
+  text-decoration: none;
+}
+
+.footer__datos a:hover,
+.footer__datos a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer__copy {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+
+/* ==========================================================
+   CARRUSEL DE LA IMAGEN PRINCIPAL (index)
+   ========================================================== */
+.carrusel__visor {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 5;
+  min-height: 180px;
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra);
+}
+
+.carrusel__pista {
+  display: flex;
+  height: 100%;
+  transition: transform 0.8s ease;
+}
+
+.carrusel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carrusel__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: rgba(242, 236, 222, 0.12);
+}
+
+/* Título y botón sobre la foto (texto real, no parte de la imagen) */
+.carrusel__contenido {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2.5rem) clamp(2.25rem, 4vw, 3rem);
+  background: linear-gradient(to top, rgba(37, 37, 37, 0.75), transparent);
+  color: var(--crema);
+}
+
+.carrusel__contenido h2 {
+  margin: 0;
+  color: var(--crema);
+}
+
+.carrusel__contenido .boton {
+  align-self: flex-start;
+}
+
+/* Puntos indicadores */
+.carrusel__puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.carrusel__punto {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--crema);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carrusel__punto[aria-current="true"] {
+  background: var(--crema);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel__pista {
+    transition: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .carrusel__visor {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+/* ==========================================================
+   PRODUCTOS: nombre fuera de la caja blanca
+   ========================================================== */
+.producto__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.producto__info h2 {
+  margin: 0;
+  color: var(--azul);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+
+/* ==========================================================
+   AJUSTES: imágenes a todo el ancho y títulos fuera de las cajas
+   ========================================================== */
+:root {
+  --alto-hero: clamp(380px, 46vw, 700px);
+  --espacio: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+main {
+  max-width: none;
+}
+
+.seccion,
+.productos {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+/* Imágenes principales a todo el ancho de la pantalla */
+.hero {
+  padding-inline: 0;
+}
+
+.hero img,
+.hero__placeholder {
+  aspect-ratio: auto;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.hero .foto,
+.hero__placeholder {
+  height: var(--alto-hero);
+  min-height: 0;
+  border-radius: 0;
+}
+
+.hero .foto img {
+  height: 100%;
+}
+
+.hero__placeholder {
+  width: 100%;
+  background: rgba(242, 236, 222, 0.12);
+  border: 2px dashed rgba(242, 236, 222, 0.35);
+}
+
+/* Carrusel de la imagen principal: todo el ancho, más alto y texto negro */
+.carrusel__visor {
+  aspect-ratio: auto;
+  height: var(--alto-hero);
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.carrusel__contenido {
+  padding-inline: max(1.5rem, calc((100% - 984px) / 2 + 2.5rem));
+  background: none;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.carrusel__contenido h2,
+.carrusel__contenido h3 {
+  margin: 0;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Título fuera de la caja blanca */
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bloque > .tarjeta,
+.bloque > .productos__texto {
+  flex: 1;
+}
+
+.bloque h2 {
+  margin: 0;
+  color: var(--azul);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.bloque h3 {
+  margin: -0.25rem 0 0;
+}
+
+.bloque .formulario {
+  margin-top: 0;
+}
+
+.bloque--formulario {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+
+/* ==========================================================
+   AJUSTES: imagen bajo el header, más espacio, footer, visita y fondo de contacto
+   ========================================================== */
+
+/* La imagen principal pasa por debajo del header */
+.hero {
+  padding: 0;
+  margin-top: calc(var(--radio-m) * -1);
+}
+
+/* Más espacio entre secciones y antes del footer */
+.seccion {
+  padding-block: var(--espacio);
+}
+
+.hero + .seccion {
+  padding-top: var(--espacio);
+}
+
+.productos {
+  padding-block: var(--espacio);
+}
+
+.producto + .producto {
+  margin-top: var(--espacio);
+}
+
+/* Títulos de sabores en rojo (el resto va en azul) */
+.producto--rojo .producto__info h2 {
+  color: var(--rojo);
+}
+
+/* Footer más alto, con logo e iconos */
+.footer {
+  padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.footer__contenido {
+  gap: 1.25rem;
+}
+
+.footer__logo {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+div.footer__logo {
+  width: 180px;
+  border: 2px dashed rgba(242, 236, 222, 0.35);
+  border-radius: var(--radio-s);
+}
+
+.footer__datos {
+  gap: 0.75rem 2rem;
+}
+
+.footer__datos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Invitación a visitas guiadas (nosotros) */
+.visita {
+  max-width: 640px;
+  margin: var(--espacio) auto 0;
+  text-align: center;
+}
+
+.visita p {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Imagen de fondo de toda la página (contactanos) */
+.main--fondo {
+  position: relative;
+  isolation: isolate;
+}
+
+.fondo__imagen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+
+div.footer__logo:has(img) {
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.footer__logo img {
+  display: block;
+  height: 100px;
+  width: auto;
+  max-width: none;
+}
+
+
+/* ==========================================================
+   AJUSTES: textos del carrusel más grandes, presentaciones completas y título de contacto
+   ========================================================== */
+
+/* Textos del carrusel más grandes y en negrita */
+.carrusel__contenido h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+}
+
+.carrusel__contenido h3 {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 700;
+}
+
+.carrusel__contenido .boton {
+  padding: 0.85rem 2.25rem;
+  font-size: 1.15rem;
+}
+
+/* Fotos de productos completas, sin recortar */
+.producto .foto {
+  aspect-ratio: auto;
+}
+
+.producto .foto img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+/* Título de la página de productos */
+.titulo-pagina {
+  margin: 0 0 var(--espacio);
+  text-align: center;
+  color: var(--azul);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Título de contacto en negro para que se lea sobre la foto de fondo */
+.main--fondo .bloque h2,
+.main--fondo .bloque h3 {
+  color: var(--negro);
+}
+
+
+/* ==========================================================
+   FORMULARIOS: aviso de simulación (proyecto académico)
+   ========================================================== */
+.formulario__aviso {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio-s);
+  background: var(--celeste);
+  color: var(--negro);
+  font-weight: 600;
+}
+
+.formulario__aviso[hidden] {
+  display: none;
+}

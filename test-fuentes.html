@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Test de fuentes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1.5rem; line-height: 1.5; color: #222; }
+    table { border-collapse: collapse; margin: 1rem 0 2rem; }
+    th, td { border: 1px solid #bbb; padding: 0.4rem 0.7rem; text-align: left; font-size: 0.95rem; }
+    .ok { color: #0a7a2f; font-weight: 700; }
+    .mal { color: #b00020; font-weight: 700; }
+    .muestra { font-size: 1.8rem; margin: 0.25rem 0; }
+    .titulo { font-family: "FG Futurist", "Trebuchet MS", sans-serif; }
+    .respaldo { font-family: "Trebuchet MS", sans-serif; }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Test de fuentes (página temporal)</h1>
+  <p>Esta página es solo para revisar las fuentes. Cuando termines, podés borrarla del repositorio.</p>
+
+  <h2>1. ¿El styles.css publicado es el nuevo?</h2>
+  <p id="css">Revisando…</p>
+
+  <h2>2. Estado de cada archivo de fuente</h2>
+  <table>
+    <thead>
+      <tr><th>Archivo</th><th>Descarga (HTTP)</th><th>Tamaño</th><th>Firma</th><th>El navegador la puede usar</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>3. Prueba visual</h2>
+  <p>Si las fuentes funcionan, la columna de arriba se ve distinta a la de abajo (Trebuchet MS).</p>
+  <p class="muestra titulo" style="font-weight:300">Light 300 · Agua Mineral Fagar</p>
+  <p class="muestra titulo" style="font-weight:400">Regular 400 · Agua Mineral Fagar</p>
+  <p class="muestra titulo" style="font-weight:500">Medium 500 · Agua Mineral Fagar</p>
+  <p class="muestra titulo" style="font-weight:600">SemiBold 600 · Agua Mineral Fagar</p>
+  <p class="muestra titulo" style="font-weight:700">Bold 700 · Agua Mineral Fagar</p>
+  <hr>
+  <p class="muestra respaldo">Trebuchet MS · Agua Mineral Fagar</p>
+
+  <script>
+    (function () {
+      var archivos = [
+        'FG_FuturistTRIAL-LightSlanted.woff2',
+        'FG_FuturistTRIAL-RegularSlanted.woff2',
+        'FG_FuturistTRIAL-MediumSlanted.woff2',
+        'FG_FuturistTRIAL-SemiBoldSlanted.woff2',
+        'FG_FuturistTRIAL-BoldSlanted.woff2'
+      ];
+
+      var parrafoCss = document.getElementById('css');
+      fetch('styles.css?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .then(function (txt) {
+          if (txt.indexOf('FG_FuturistTRIAL') !== -1) {
+            parrafoCss.innerHTML = '<span class="ok">Sí.</span> El styles.css publicado nombra los archivos FG_FuturistTRIAL.';
+          } else {
+            parrafoCss.innerHTML = '<span class="mal">No.</span> El styles.css publicado todavía es una versión vieja. Subilo de nuevo y esperá un par de minutos.';
+          }
+        })
+        .catch(function (e) {
+          parrafoCss.innerHTML = '<span class="mal">No se pudo leer el styles.css:</span> ' + e.message;
+        });
+
+      var tbody = document.querySelector('tbody');
+
+      archivos.forEach(function (nombre) {
+        var url = 'fonts/' + nombre;
+        var fila = document.createElement('tr');
+        for (var i = 0; i < 5; i++) { fila.appendChild(document.createElement('td')); }
+        fila.cells[0].textContent = nombre;
+        fila.cells[1].textContent = '…';
+        tbody.appendChild(fila);
+
+        fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) {
+            fila.cells[1].textContent = r.status;
+            fila.cells[1].className = r.ok ? 'ok' : 'mal';
+            return r.arrayBuffer();
+          })
+          .then(function (buf) {
+            fila.cells[2].textContent = Math.round(buf.byteLength / 1024) + ' KB';
+            var bytes = new Uint8Array(buf.slice(0, 4));
+            var firma = '';
+            for (var j = 0; j < bytes.length; j++) { firma += String.fromCharCode(bytes[j]); }
+            fila.cells[3].textContent = firma;
+            return new FontFace('prueba-' + nombre, buf).load();
+          })
+          .then(function () {
+            fila.cells[4].textContent = 'Sí, funciona';
+            fila.cells[4].className = 'ok';
+          })
+          .catch(function (e) {
+            fila.cells[4].textContent = 'No: ' + e.message;
+            fila.cells[4].className = 'mal';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
